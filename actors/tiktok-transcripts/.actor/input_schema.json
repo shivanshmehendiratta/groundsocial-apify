@@ -1,0 +1,32 @@
+{
+    "title": "TikTok Transcript Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "videos": {
+            "title": "Videos",
+            "type": "array",
+            "description": "TikTok video URLs (www.tiktok.com/@user/video/<id>) or video IDs.",
+            "editor": "stringList",
+            "prefill": [
+                "7565242204508130573"
+            ]
+        },
+        "language": {
+            "title": "Language",
+            "type": "string",
+            "description": "Caption language code (eng-US, spa-ES...). Leave empty for the default track.",
+            "editor": "textfield",
+            "nullable": true
+        },
+        "includeWebvtt": {
+            "title": "Include WEBVTT",
+            "type": "boolean",
+            "description": "Add the raw WEBVTT caption file with timestamps.",
+            "default": false
+        }
+    },
+    "required": [
+        "videos"
+    ]
+}

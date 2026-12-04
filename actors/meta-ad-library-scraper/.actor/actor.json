@@ -1,0 +1,54 @@
+{
+    "actorSpecification": 1,
+    "name": "meta-ad-library-scraper",
+    "title": "Meta Ad Library Scraper (Facebook & Instagram Ads)",
+    "description": "Scrape the Meta Ad Library by keyword or advertiser Page: ad copy, creatives, CTAs, landing pages, start dates, platforms and reach where Meta shows it. Filter by country, status, media type and date.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "readme": "../README.md",
+    "dockerfile": "../Dockerfile",
+    "environmentVariables": {
+        "GROUNDSOCIAL_API_KEY": "@groundsocialApiKey"
+    },
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": [
+                            "adLibraryUrl",
+                            "page_name",
+                            "start_date",
+                            "is_active",
+                            "publisher_platform"
+                        ],
+                        "flatten": []
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "adLibraryUrl": {
+                                "label": "adLibraryUrl"
+                            },
+                            "page_name": {
+                                "label": "page_name"
+                            },
+                            "start_date": {
+                                "label": "start_date"
+                            },
+                            "is_active": {
+                                "label": "is_active"
+                            },
+                            "publisher_platform": {
+                                "label": "publisher_platform"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

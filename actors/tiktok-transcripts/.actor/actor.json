@@ -1,0 +1,50 @@
+{
+    "actorSpecification": 1,
+    "name": "tiktok-transcript-scraper",
+    "title": "TikTok Transcript Scraper",
+    "description": "Turn TikTok videos into text. Paste video URLs or IDs and get the spoken words of each video as plain text, plus the WEBVTT captions if you need timestamps.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "readme": "../README.md",
+    "dockerfile": "../Dockerfile",
+    "environmentVariables": {
+        "GROUNDSOCIAL_API_KEY": "@groundsocialApiKey"
+    },
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": [
+                            "videoId",
+                            "language",
+                            "source",
+                            "text"
+                        ],
+                        "flatten": []
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "videoId": {
+                                "label": "videoId"
+                            },
+                            "language": {
+                                "label": "language"
+                            },
+                            "source": {
+                                "label": "source"
+                            },
+                            "text": {
+                                "label": "text"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

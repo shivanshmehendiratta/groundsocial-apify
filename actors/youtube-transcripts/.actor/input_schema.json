@@ -1,0 +1,32 @@
+{
+    "title": "YouTube Transcript Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "videos": {
+            "title": "Videos",
+            "type": "array",
+            "description": "YouTube video or Short URLs, or 11-character video IDs.",
+            "editor": "stringList",
+            "prefill": [
+                "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+            ]
+        },
+        "language": {
+            "title": "Language",
+            "type": "string",
+            "description": "ISO 639-1 code (en, es, pt-BR). Leave empty for the video's original language.",
+            "editor": "textfield",
+            "nullable": true
+        },
+        "includeSegments": {
+            "title": "Include timestamps",
+            "type": "boolean",
+            "description": "Add a segments array with the start time and duration of every caption line.",
+            "default": false
+        }
+    },
+    "required": [
+        "videos"
+    ]
+}

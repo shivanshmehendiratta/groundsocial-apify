@@ -1,0 +1,110 @@
+{
+    "title": "Meta Ad Library Scraper (Facebook & Instagram Ads)",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "searchQueries": {
+            "title": "Search queries",
+            "type": "array",
+            "description": "Keywords to search ads for.",
+            "editor": "stringList",
+            "prefill": [
+                "notion"
+            ]
+        },
+        "advertiserPages": {
+            "title": "Advertiser Pages",
+            "type": "array",
+            "description": "Facebook Page URLs, IDs or vanity names to get every ad from.",
+            "editor": "stringList",
+            "prefill": []
+        },
+        "country": {
+            "title": "Country",
+            "type": "string",
+            "description": "Two-letter country the ads reached (US, GB, DE), or ALL.",
+            "editor": "textfield",
+            "default": "ALL"
+        },
+        "status": {
+            "title": "Status",
+            "type": "string",
+            "description": "Active ads only, inactive, or both.",
+            "editor": "select",
+            "enum": [
+                "active",
+                "inactive",
+                "all"
+            ],
+            "enumTitles": [
+                "Active",
+                "Inactive",
+                "All"
+            ],
+            "default": "active"
+        },
+        "mediaType": {
+            "title": "Media type",
+            "type": "string",
+            "description": "Only ads with this kind of creative.",
+            "editor": "select",
+            "enum": [
+                "all",
+                "image",
+                "video",
+                "meme",
+                "image_and_meme",
+                "none"
+            ],
+            "enumTitles": [
+                "All",
+                "Image",
+                "Video",
+                "Meme",
+                "Image and meme",
+                "No media"
+            ],
+            "default": "all"
+        },
+        "sortBy": {
+            "title": "Sort",
+            "type": "string",
+            "description": "Order of results.",
+            "editor": "select",
+            "enum": [
+                "total_impressions",
+                "relevancy_monthly_grouped",
+                "total_active_time"
+            ],
+            "enumTitles": [
+                "Impressions (high to low)",
+                "Relevance by month",
+                "Longest running"
+            ],
+            "default": "total_impressions"
+        },
+        "startDate": {
+            "title": "Delivered on or after",
+            "type": "string",
+            "description": "YYYY-MM-DD",
+            "editor": "datepicker",
+            "nullable": true
+        },
+        "endDate": {
+            "title": "Delivered on or before",
+            "type": "string",
+            "description": "YYYY-MM-DD",
+            "editor": "datepicker",
+            "nullable": true
+        },
+        "maxItems": {
+            "title": "Max ads per query or Page",
+            "type": "integer",
+            "description": "Stop after this many ads for each query and each Page.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 5000,
+            "default": 50
+        }
+    }
+}

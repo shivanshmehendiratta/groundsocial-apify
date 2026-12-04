@@ -1,0 +1,58 @@
+{
+    "actorSpecification": 1,
+    "name": "instagram-posts-scraper",
+    "title": "Instagram Posts & Reels Scraper",
+    "description": "Scrape posts or reels from public Instagram profiles: captions, likes, comments, play counts, media URLs, tagged users and timestamps. Optionally add each profile's bio and follower counts.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "readme": "../README.md",
+    "dockerfile": "../Dockerfile",
+    "environmentVariables": {
+        "GROUNDSOCIAL_API_KEY": "@groundsocialApiKey"
+    },
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": [
+                            "type",
+                            "inputUsername",
+                            "url",
+                            "like_count",
+                            "comment_count",
+                            "play_count"
+                        ],
+                        "flatten": []
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "type": {
+                                "label": "type"
+                            },
+                            "inputUsername": {
+                                "label": "inputUsername"
+                            },
+                            "url": {
+                                "label": "url"
+                            },
+                            "like_count": {
+                                "label": "like_count"
+                            },
+                            "comment_count": {
+                                "label": "comment_count"
+                            },
+                            "play_count": {
+                                "label": "play_count"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

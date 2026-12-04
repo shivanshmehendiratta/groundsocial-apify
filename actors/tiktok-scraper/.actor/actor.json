@@ -1,0 +1,63 @@
+{
+    "actorSpecification": 1,
+    "name": "tiktok-scraper",
+    "title": "TikTok Scraper: Profile Videos & Search",
+    "description": "Scrape TikTok videos from profiles or keyword searches: captions, play, like, comment and share counts, music, hashtags, author stats and video URLs, in TikTok's own JSON.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "readme": "../README.md",
+    "dockerfile": "../Dockerfile",
+    "environmentVariables": {
+        "GROUNDSOCIAL_API_KEY": "@groundsocialApiKey"
+    },
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": [
+                            "url",
+                            "desc",
+                            "createTime",
+                            "stats",
+                            "author"
+                        ],
+                        "flatten": [
+                            "author",
+                            "stats"
+                        ]
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "url": {
+                                "label": "url"
+                            },
+                            "desc": {
+                                "label": "desc"
+                            },
+                            "createTime": {
+                                "label": "createTime"
+                            },
+                            "stats.playCount": {
+                                "label": "playCount"
+                            },
+                            "stats.diggCount": {
+                                "label": "diggCount"
+                            },
+                            "stats.commentCount": {
+                                "label": "commentCount"
+                            },
+                            "author.uniqueId": {
+                                "label": "uniqueId"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

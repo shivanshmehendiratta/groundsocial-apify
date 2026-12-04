@@ -1,0 +1,49 @@
+{
+    "title": "TikTok Scraper: Profile Videos & Search",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "profiles": {
+            "title": "Profiles",
+            "type": "array",
+            "description": "TikTok usernames (with or without @) or profile URLs.",
+            "editor": "stringList",
+            "prefill": [
+                "khaby.lame"
+            ]
+        },
+        "searchQueries": {
+            "title": "Search queries",
+            "type": "array",
+            "description": "Keywords to search TikTok videos for.",
+            "editor": "stringList",
+            "prefill": []
+        },
+        "maxItems": {
+            "title": "Max videos per profile or query",
+            "type": "integer",
+            "description": "Stop after this many videos for each profile and each query.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 5000,
+            "default": 30
+        },
+        "sort": {
+            "title": "Profile sort",
+            "type": "string",
+            "description": "Order of a profile's videos.",
+            "editor": "select",
+            "enum": [
+                "latest",
+                "popular",
+                "oldest"
+            ],
+            "enumTitles": [
+                "Latest",
+                "Most popular",
+                "Oldest"
+            ],
+            "default": "latest"
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "name": "youtube-transcript-scraper",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Get the transcript of any YouTube video or Short as plain text, with timestamps if you want them. Paste URLs or IDs, get one row per video. Manual captions first, auto-generated as a fallback, 100+ languages.",
+    "type": "module",
+    "main": "src/main.js",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^4.0.0"
+    },
+    "license": "MIT"
+}

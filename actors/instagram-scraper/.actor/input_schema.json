@@ -1,0 +1,49 @@
+{
+    "title": "Instagram Posts & Reels Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "usernames": {
+            "title": "Profiles",
+            "type": "array",
+            "description": "Instagram usernames (with or without @) or profile URLs.",
+            "editor": "stringList",
+            "prefill": [
+                "natgeo"
+            ]
+        },
+        "contentType": {
+            "title": "Content",
+            "type": "string",
+            "description": "Scrape the profile's feed posts or its reels.",
+            "editor": "select",
+            "enum": [
+                "posts",
+                "reels"
+            ],
+            "enumTitles": [
+                "Posts",
+                "Reels"
+            ],
+            "default": "posts"
+        },
+        "maxItems": {
+            "title": "Max items per profile",
+            "type": "integer",
+            "description": "Stop after this many posts or reels for each profile.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 2000,
+            "default": 24
+        },
+        "includeProfile": {
+            "title": "Include profile",
+            "type": "boolean",
+            "description": "Add one row per profile with bio, follower and following counts (billed as one result).",
+            "default": false
+        }
+    },
+    "required": [
+        "usernames"
+    ]
+}

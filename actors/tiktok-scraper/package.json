@@ -1,0 +1,18 @@
+{
+    "name": "tiktok-scraper",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Scrape TikTok videos from profiles or keyword searches: captions, play, like, comment and share counts, music, hashtags, author stats and video URLs, in TikTok's own JSON.",
+    "type": "module",
+    "main": "src/main.js",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^4.0.0"
+    },
+    "license": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+    "name": "meta-ad-library-scraper",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Scrape the Meta Ad Library by keyword or advertiser Page: ad copy, creatives, CTAs, landing pages, start dates, platforms and reach where Meta shows it. Filter by country, status, media type and date.",
+    "type": "module",
+    "main": "src/main.js",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^4.0.0"
+    },
+    "license": "MIT"
+}
