@@ -23,8 +23,7 @@
                             "language",
                             "source",
                             "text"
-                        ],
-                        "flatten": []
+                        ]
                     },
                     "display": {
                         "component": "table",

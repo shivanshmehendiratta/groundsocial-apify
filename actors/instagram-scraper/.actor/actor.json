@@ -25,8 +25,7 @@
                             "like_count",
                             "comment_count",
                             "play_count"
-                        ],
-                        "flatten": []
+                        ]
                     },
                     "display": {
                         "component": "table",

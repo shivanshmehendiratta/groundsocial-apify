@@ -24,8 +24,7 @@
                             "start_date",
                             "is_active",
                             "publisher_platform"
-                        ],
-                        "flatten": []
+                        ]
                     },
                     "display": {
                         "component": "table",
